@@ -6,7 +6,7 @@ COPY pom.xml .
 RUN mvn -q -B dependency:go-offline
 
 COPY src ./src
-RUN mvn -q -B clean package -DskipTests
+RUN mvn -q -B clean package -Dmaven.test.skip=true
 
 # Etapa 2: Imagen ligera para ejecutar el backend
 FROM eclipse-temurin:21-jre-alpine
